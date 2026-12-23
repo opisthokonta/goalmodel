@@ -11,8 +11,6 @@ The goalmodel package let you build prediction models for the number of goals sc
 
 If you find this package useful, please consider supporting the development at https://ko-fi.com/opisthokonta
 
-[![ko-fi banner and link](README_files/SupportMe_red@2x_scaled.png)](https://ko-fi.com/opisthokonta)
-
 
 # Installation
 
@@ -23,8 +21,9 @@ devtools::install_github("opisthokonta/goalmodel")
 
 # Whats new
 
-### Version 0.6.4 (development version)
+### Version 0.6.5 (development version)
 
+* Removed dependency on the engsoccerdata pacakge.
 * New function rho.ml to estimate the rho parameter of the Dixon-Coles model.
 * Fixed important bug that caused the defense parameters to be slightly wrong in certain models. This affected mostly the defense parameter for the first team in alphabetical order. In terms of prediction error this affected the expected goals to be off by less than 0.1 goals for games involving the first team. Models that were affected were the default Poisson model and Gaussian models. 
 * Can now fit a hurdle model (See A. Owen (2017) The Application of Hurdle Models to Accurately Model 0-0 Draws in Predictive Models of Football Match Outcomes), but prediction methods are not yet implemented. 
@@ -136,18 +135,13 @@ Models are fitted with the goalmodel function. The minimum required input are ve
 ```{r, message=FALSE}
 library(goalmodel)
 library(dplyr) # Useful for data manipulation. 
-library(engsoccerdata) # Some data.
 library(Rcpp)
 
-# Load data from English Premier League, 2011-12 season.
-england %>% 
-  filter(Season %in% c(2011),
-         tier==c(1)) %>% 
-  mutate(Date = as.Date(Date)) -> england_2011
-
+# The pacakge comes bundled with an example data set,
+# the Enland Premier league 2011-2012 season. 
+# take a look with View(england_2011)
 
 # Fit the default model, with the home team as team1.
-
 gm_res <- goalmodel(goals1 = england_2011$hgoal, goals2 = england_2011$vgoal,
                      team1 = england_2011$home, team2=england_2011$visitor)
 
@@ -338,26 +332,25 @@ gm_res_dc$parameters$rho
 
 Sometimes the playing time can be extended to extra time. In football this usually happens when there is a draw in a knock-out tournament, where an additional 30 minutes is added. To handle this, we must add what is called an offset to the model. You can read more about the details on  [wikipedia](https://en.wikipedia.org/wiki/Poisson_regression#%22Exposure%22_and_offset). 
 
-There is no offset option in the goalmodel package, but we can add it as an extra covariate, and fix the parameter for that covariate to be 1. In the example below we add a game from the 2011-12 FA Cup to the data set which was extended to extra time. Then we create the offset variable and fit the model with the fixed parameter. Note that the offset variable must be log-transformed. In this example, the extra game that is added is the only game in the data set where Middlesbrough is playing, so the estimates will be a bit unstable. Also note that the number of minutes played is divided by 90, the ordinary playing time, otherwise the model fitting tend to get unstable.
+There is no offset option in the goalmodel package, but we can add it as an extra covariate, and fix the parameter for that covariate to be 1. In the example below we add a game from the 2011-12 FA Cup to the data set which was extended to extra time. Then we create the offset variable and fit the model with the fixed parameter. In this example, the extra game that is added is the only game in the data set where Middlesbrough is playing, so the estimates will be a bit unstable. Note that the offset variable must be log-transformed. Additionally, the number of minutes played is divided by 90, the ordinary playing time, otherwise the model fitting tend to get unstable.
 
 
 ```{r}
-# Get matches from the FA cup that was extended to extra time.
-facup %>% 
-  filter(Season == 2011,
-         round >= 4, 
-         aet == 'yes') %>% 
-  select(Date, home, visitor, hgoal, vgoal, aet) %>% 
-  mutate(Date = as.Date(Date)) -> facup_2011
 
-facup_2011
+extra_time_data <- data.frame(home = 'Middlesbrough',
+                         visitor = 'Sunderland',
+                         hgoal = 1,
+                         vgoal = 2,
+                         extra_time = TRUE)
+
+extra_time_data
 ```
 
 ```{r, warning=FALSE, message=FALSE}
 # Merge the additional game with the origianl data frame.
 england_2011 %>% 
-  bind_rows(facup_2011) %>% 
-  mutate(aet = replace(aet, is.na(aet), 'no')) -> england_2011_2
+  bind_rows(extra_time_data) %>% 
+  mutate(extra_time = replace(extra_time, is.na(extra_time), FALSE)) -> england_2011_2
 
 # Create empty matrix for additional covariates
 xx_offset <- matrix(nrow=nrow(england_2011_2))
@@ -367,7 +360,7 @@ colnames(xx_offset) <- 'Offset'
 xx_offset[,'Offset'] <- 90/90 # Per 90 minutes
 
 # Extra time is 30 minutes added.
-xx_offset[england_2011_2$aet == 'yes','Offset'] <- (90+30)/90
+xx_offset[england_2011_2$extra_time,'Offset'] <- (90+30)/90
 
 # Offset must be log-transformed.
 xx_offset <- log(xx_offset)

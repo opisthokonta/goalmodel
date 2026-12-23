@@ -8,9 +8,6 @@ for similar sports, such as hockey and handball.
 If you find this package useful, please consider supporting the
 development at <https://ko-fi.com/opisthokonta>
 
-[![ko-fi banner and
-link](README_files/SupportMe_red@2x_scaled.png)](https://ko-fi.com/opisthokonta)
-
 # Installation
 
 ``` r
@@ -20,41 +17,42 @@ devtools::install_github("opisthokonta/goalmodel")
 
 # Whats new
 
-### Version 0.6.4 (development version)
+### Version 0.6.5 (development version)
 
--   New function rho.ml to estimate the rho parameter of the Dixon-Coles
-    model.
--   Fixed important bug that caused the defense parameters to be
-    slightly wrong in certain models. This affected mostly the defense
-    parameter for the first team in alphabetical order. In terms of
-    prediction error this affected the expected goals to be off by less
-    than 0.1 goals for games involving the first team. Models that were
-    affected were the default Poisson model and Gaussian models.
--   Can now fit a hurdle model (See A. Owen (2017) The Application of
-    Hurdle Models to Accurately Model 0-0 Draws in Predictive Models of
-    Football Match Outcomes), but prediction methods are not yet
-    implemented.
--   Small bugfixes in the `score_predictions` function.
--   README now has an example of how to use the `score_predictions`
-    function.
+- Removed dependency on the engsoccerdata pacakge.
+- New function rho.ml to estimate the rho parameter of the Dixon-Coles
+  model.
+- Fixed important bug that caused the defense parameters to be slightly
+  wrong in certain models. This affected mostly the defense parameter
+  for the first team in alphabetical order. In terms of prediction error
+  this affected the expected goals to be off by less than 0.1 goals for
+  games involving the first team. Models that were affected were the
+  default Poisson model and Gaussian models.
+- Can now fit a hurdle model (See A. Owen (2017) The Application of
+  Hurdle Models to Accurately Model 0-0 Draws in Predictive Models of
+  Football Match Outcomes), but prediction methods are not yet
+  implemented.
+- Small bugfixes in the `score_predictions` function.
+- README now has an example of how to use the `score_predictions`
+  function.
 
 ### Version 0.6
 
--   New functions predict_btts() and pbtts() for computing
-    Both-Teams-To-Score probabilities.
--   New function score_predictions(), for evaluating prediction accuracy
-    using Ranked Probability Scores, Brier scores, and Log scores.
--   New function league_table() that computes a league table with points
-    and useful summary statistics.
+- New functions predict_btts() and pbtts() for computing
+  Both-Teams-To-Score probabilities.
+- New function score_predictions(), for evaluating prediction accuracy
+  using Ranked Probability Scores, Brier scores, and Log scores.
+- New function league_table() that computes a league table with points
+  and useful summary statistics.
 
 ### Version 0.5
 
--   New function expg_from_ou() - Finds the expected goals from
-    over/under probabilities.
--   New function p1x2() - Compute win and draw probabilities from
-    expected goals.
--   Bugfix: predict_goals() with return_df=TRUE did not work properly
-    when the team arguments were factors.
+- New function expg_from_ou() - Finds the expected goals from over/under
+  probabilities.
+- New function p1x2() - Compute win and draw probabilities from expected
+  goals.
+- Bugfix: predict_goals() with return_df=TRUE did not work properly when
+  the team arguments were factors.
 
 See NEWS.md for changes for complete version history.
 
@@ -69,18 +67,18 @@ techniques such as two-step estimation.
 The following probability distributions are available for fitting with
 the `goalmodel` function via the `model` argument:
 
--   `poisson`, for the independent Poisson model, sometimes also called
-    the double Poisson model.
+- `poisson`, for the independent Poisson model, sometimes also called
+  the double Poisson model.
 
--   `negbin`, for the (independent) negative Binomial model, which
-    allows for more variance (overdisperison) than the Poisson model.
+- `negbin`, for the (independent) negative Binomial model, which allows
+  for more variance (overdisperison) than the Poisson model.
 
--   `cmp`, for the (independent) Conway-Maxwell-Poisson, which allows
-    for both underdispersion and overdispersion.
+- `cmp`, for the (independent) Conway-Maxwell-Poisson, which allows for
+  both underdispersion and overdispersion.
 
--   `gaussian` for the (independent) bivariate Gaussian (also known as
-    the normal distribution) model. This is useful for modelling scores
-    that might be decimal numbers.
+- `gaussian` for the (independent) bivariate Gaussian (also known as the
+  normal distribution) model. This is useful for modelling scores that
+  might be decimal numbers.
 
 In addition, the Dixon-Coles model (Dixon and Coles, 1997) is also
 available. The model extend the Poisson model so that it modifies the
@@ -92,16 +90,16 @@ Binomial and Conway-Maxwell-Poisson models.
 With a fitted model, you would want to make predictions. This package
 has functions for making different sorts of predictions:
 
--   `predict_expg`, for predicting expected goals.
+- `predict_expg`, for predicting expected goals.
 
--   `predict_goals`, for the scoreline probabilities.
+- `predict_goals`, for the scoreline probabilities.
 
--   `predict_result`, for the final result (home-draw-away or 1x2)
-    probabilities.
+- `predict_result`, for the final result (home-draw-away or 1x2)
+  probabilities.
 
--   `predict_ou`, for over/under probabilities.
+- `predict_ou`, for over/under probabilities.
 
--   `predict_btts`, for both teams to score probabilities.
+- `predict_btts`, for both teams to score probabilities.
 
 There are also functions that can be useful for making predictions
 without relying on a fitted model, but instead uses expected goals
@@ -109,43 +107,43 @@ directly. You can use all of the probability distributions listed above
 (except ‘gaussian’) as the underlying model, including the Dixon-Coles
 adjustment.
 
--   `p1x2`
+- `p1x2`
 
--   `pbtts`
+- `pbtts`
 
 There are a couple of functions for ‘reverse engineering’ results from
 other models. These functions relies on the Poisson model.
 
--   `expg_from_ou` converts over/under probabilities to expected goals.
+- `expg_from_ou` converts over/under probabilities to expected goals.
 
--   `expg_from_probabilities` converts 1x2 probabilities to expected
-    goals.
+- `expg_from_probabilities` converts 1x2 probabilities to expected
+  goals.
 
 Misc
 
--   `weights_dc`, make weights to let results further back in time have
-    less influence on the estimates.
+- `weights_dc`, make weights to let results further back in time have
+  less influence on the estimates.
 
--   `score_predictions` computes ‘scoring rules’ to assess the quality
-    of predictions.
+- `score_predictions` computes ‘scoring rules’ to assess the quality of
+  predictions.
 
--   `days_since_last_match` calculates how long it was since the
-    previous game for each team.
+- `days_since_last_match` calculates how long it was since the previous
+  game for each team.
 
--   `matches_last_xdays` calculates how many games each team have played
-    for a given period in the past.
+- `matches_last_xdays` calculates how many games each team have played
+  for a given period in the past.
 
 There are also some functions to work directly with the
 Conway-Maxwell-Poisson probability distribution.
 
--   `dCMP`, `pCMP`, and `qCMP`, are the probability, cumulative and
-    quantile functions for the CMP distribution.
+- `dCMP`, `pCMP`, and `qCMP`, are the probability, cumulative and
+  quantile functions for the CMP distribution.
 
--   `eCMP` and `lambdaCMP` converts between expected value and the
-    lambda parameter in the CMP distribution.
+- `eCMP` and `lambdaCMP` converts between expected value and the lambda
+  parameter in the CMP distribution.
 
--   `upsilon.ml` estimates the dispersion parameter (upsilon) from data
-    and some given rate (lambda) or mean (mu) parameters.
+- `upsilon.ml` estimates the dispersion parameter (upsilon) from data
+  and some given rate (lambda) or mean (mu) parameters.
 
 # The default model
 
@@ -182,18 +180,13 @@ package.
 ``` r
 library(goalmodel)
 library(dplyr) # Useful for data manipulation. 
-library(engsoccerdata) # Some data.
 library(Rcpp)
 
-# Load data from English Premier League, 2011-12 season.
-england %>% 
-  filter(Season %in% c(2011),
-         tier==c(1)) %>% 
-  mutate(Date = as.Date(Date)) -> england_2011
-
+# The pacakge comes bundled with an example data set,
+# the Enland Premier league 2011-2012 season. 
+# take a look with View(england_2011)
 
 # Fit the default model, with the home team as team1.
-
 gm_res <- goalmodel(goals1 = england_2011$hgoal, goals2 = england_2011$vgoal,
                      team1 = england_2011$home, team2=england_2011$visitor)
 
@@ -201,7 +194,7 @@ gm_res <- goalmodel(goals1 = england_2011$hgoal, goals2 = england_2011$vgoal,
 summary(gm_res)
 ```
 
-    ## Model sucsessfully fitted in 0.01 seconds
+    ## Model sucsessfully fitted in 0.02 seconds
     ## 
     ## Number of matches           380 
     ## Number of teams              20 
@@ -217,7 +210,7 @@ summary(gm_res)
     ## Team                      Attack   Defense
     ## Arsenal                    0.36     0.03 
     ## Aston Villa               -0.33    -0.01 
-    ## Blackburn Rovers          -0.04    -0.41 
+    ## Blackburn                 -0.04    -0.41 
     ## Bolton Wanderers          -0.09    -0.40 
     ## Chelsea                    0.23     0.10 
     ## Everton                   -0.04     0.26 
@@ -225,16 +218,16 @@ summary(gm_res)
     ## Liverpool                 -0.10     0.26 
     ## Manchester City            0.57     0.54 
     ## Manchester United          0.53     0.41 
-    ## Newcastle United           0.08     0.01 
-    ## Norwich City               0.02    -0.25 
+    ## Newcastle                  0.08     0.01 
+    ## Norwich                    0.02    -0.25 
     ## Queens Park Rangers       -0.17    -0.24 
-    ## Stoke City                -0.36    -0.01 
+    ## Stoke                     -0.36    -0.01 
     ## Sunderland                -0.14     0.12 
-    ## Swansea City              -0.16     0.02 
+    ## Swansea                   -0.16     0.02 
     ## Tottenham Hotspur          0.24     0.21 
     ## West Bromwich Albion      -0.13    -0.00 
-    ## Wigan Athletic            -0.19    -0.18 
-    ## Wolverhampton Wanderers   -0.22    -0.45 
+    ## Wigan                     -0.19    -0.18 
+    ## Wolves                    -0.22    -0.45 
     ## -------
     ## Intercept                  0.13 
     ## Home field advantage       0.27
@@ -258,7 +251,7 @@ gm_res_dc <- goalmodel(goals1 = england_2011$hgoal, goals2 = england_2011$vgoal,
 summary(gm_res_dc)
 ```
 
-    ## Model sucsessfully fitted in 0.82 seconds
+    ## Model sucsessfully fitted in 1.61 seconds
     ## 
     ## Number of matches           380 
     ## Number of teams              20 
@@ -274,7 +267,7 @@ summary(gm_res_dc)
     ## Team                      Attack   Defense
     ## Arsenal                    0.37     0.03 
     ## Aston Villa               -0.31    -0.03 
-    ## Blackburn Rovers          -0.06    -0.41 
+    ## Blackburn                 -0.06    -0.41 
     ## Bolton Wanderers          -0.08    -0.40 
     ## Chelsea                    0.23     0.09 
     ## Everton                   -0.06     0.27 
@@ -282,16 +275,16 @@ summary(gm_res_dc)
     ## Liverpool                 -0.11     0.25 
     ## Manchester City            0.56     0.55 
     ## Manchester United          0.52     0.43 
-    ## Newcastle United           0.10     0.00 
-    ## Norwich City               0.02    -0.25 
+    ## Newcastle                  0.10     0.00 
+    ## Norwich                    0.02    -0.25 
     ## Queens Park Rangers       -0.18    -0.23 
-    ## Stoke City                -0.36    -0.01 
+    ## Stoke                     -0.36    -0.01 
     ## Sunderland                -0.14     0.12 
-    ## Swansea City              -0.15     0.01 
+    ## Swansea                   -0.15     0.01 
     ## Tottenham Hotspur          0.24     0.21 
     ## West Bromwich Albion      -0.13     0.00 
-    ## Wigan Athletic            -0.19    -0.17 
-    ## Wolverhampton Wanderers   -0.21    -0.46 
+    ## Wigan                     -0.19    -0.17 
+    ## Wolves                    -0.21    -0.46 
     ## -------
     ## Intercept                  0.12 
     ## Home field advantage       0.27 
@@ -327,7 +320,7 @@ gm_res_rs <- goalmodel(goals1 = england_2011$hgoal, goals2 = england_2011$vgoal,
 summary(gm_res_rs)
 ```
 
-    ## Model sucsessfully fitted in 0.04 seconds
+    ## Model sucsessfully fitted in 0.07 seconds
     ## 
     ## Number of matches           380 
     ## Number of teams              20 
@@ -343,7 +336,7 @@ summary(gm_res_rs)
     ## Team                      Attack   Defense
     ## Arsenal                    0.36     0.03 
     ## Aston Villa               -0.33    -0.01 
-    ## Blackburn Rovers          -0.04    -0.41 
+    ## Blackburn                 -0.04    -0.41 
     ## Bolton Wanderers          -0.09    -0.40 
     ## Chelsea                    0.23     0.10 
     ## Everton                   -0.04     0.26 
@@ -351,16 +344,16 @@ summary(gm_res_rs)
     ## Liverpool                 -0.10     0.26 
     ## Manchester City            0.57     0.54 
     ## Manchester United          0.53     0.41 
-    ## Newcastle United           0.08     0.01 
-    ## Norwich City               0.02    -0.25 
+    ## Newcastle                  0.08     0.01 
+    ## Norwich                    0.02    -0.25 
     ## Queens Park Rangers       -0.17    -0.24 
-    ## Stoke City                -0.36    -0.01 
+    ## Stoke                     -0.36    -0.01 
     ## Sunderland                -0.14     0.12 
-    ## Swansea City              -0.16     0.02 
+    ## Swansea                   -0.16     0.02 
     ## Tottenham Hotspur          0.24     0.21 
     ## West Bromwich Albion      -0.13    -0.00 
-    ## Wigan Athletic            -0.19    -0.18 
-    ## Wolverhampton Wanderers   -0.22    -0.45 
+    ## Wigan                     -0.19    -0.18 
+    ## Wolves                    -0.22    -0.45 
     ## -------
     ## Intercept                  0.13 
     ## Home field advantage       0.27 
@@ -611,33 +604,31 @@ There is no offset option in the goalmodel package, but we can add it as
 an extra covariate, and fix the parameter for that covariate to be 1. In
 the example below we add a game from the 2011-12 FA Cup to the data set
 which was extended to extra time. Then we create the offset variable and
-fit the model with the fixed parameter. Note that the offset variable
-must be log-transformed. In this example, the extra game that is added
-is the only game in the data set where Middlesbrough is playing, so the
-estimates will be a bit unstable. Also note that the number of minutes
+fit the model with the fixed parameter. In this example, the extra game
+that is added is the only game in the data set where Middlesbrough is
+playing, so the estimates will be a bit unstable. Note that the offset
+variable must be log-transformed. Additionally, the number of minutes
 played is divided by 90, the ordinary playing time, otherwise the model
 fitting tend to get unstable.
 
 ``` r
-# Get matches from the FA cup that was extended to extra time.
-facup %>% 
-  filter(Season == 2011,
-         round >= 4, 
-         aet == 'yes') %>% 
-  select(Date, home, visitor, hgoal, vgoal, aet) %>% 
-  mutate(Date = as.Date(Date)) -> facup_2011
+extra_time_data <- data.frame(home = 'Middlesbrough',
+                         visitor = 'Sunderland',
+                         hgoal = 1,
+                         vgoal = 2,
+                         extra_time = TRUE)
 
-facup_2011
+extra_time_data
 ```
 
-    ##             Date          home    visitor hgoal vgoal aet
-    ## 16005 2012-02-08 Middlesbrough Sunderland     1     2 yes
+    ##            home    visitor hgoal vgoal extra_time
+    ## 1 Middlesbrough Sunderland     1     2       TRUE
 
 ``` r
 # Merge the additional game with the origianl data frame.
 england_2011 %>% 
-  bind_rows(facup_2011) %>% 
-  mutate(aet = replace(aet, is.na(aet), 'no')) -> england_2011_2
+  bind_rows(extra_time_data) %>% 
+  mutate(extra_time = replace(extra_time, is.na(extra_time), FALSE)) -> england_2011_2
 
 # Create empty matrix for additional covariates
 xx_offset <- matrix(nrow=nrow(england_2011_2))
@@ -647,7 +638,7 @@ colnames(xx_offset) <- 'Offset'
 xx_offset[,'Offset'] <- 90/90 # Per 90 minutes
 
 # Extra time is 30 minutes added.
-xx_offset[england_2011_2$aet == 'yes','Offset'] <- (90+30)/90
+xx_offset[england_2011_2$extra_time,'Offset'] <- (90+30)/90
 
 # Offset must be log-transformed.
 xx_offset <- log(xx_offset)
@@ -676,7 +667,7 @@ gm_res_offset <- goalmodel(goals1 = england_2011_2$hgoal, goals2 = england_2011_
 summary(gm_res_offset)
 ```
 
-    ## Model sucsessfully fitted in 0.54 seconds
+    ## Model sucsessfully fitted in 1.08 seconds
     ## 
     ## Number of matches           381 
     ## Number of teams              21 
@@ -692,7 +683,7 @@ summary(gm_res_offset)
     ## Team                      Attack   Defense
     ## Arsenal                    0.39     0.05 
     ## Aston Villa               -0.30     0.01 
-    ## Blackburn Rovers          -0.02    -0.39 
+    ## Blackburn                 -0.02    -0.39 
     ## Bolton Wanderers          -0.06    -0.38 
     ## Chelsea                    0.25     0.12 
     ## Everton                   -0.01     0.27 
@@ -701,16 +692,16 @@ summary(gm_res_offset)
     ## Manchester City            0.60     0.56 
     ## Manchester United          0.56     0.43 
     ## Middlesbrough             -0.52    -0.39 
-    ## Newcastle United           0.11     0.03 
-    ## Norwich City               0.05    -0.23 
+    ## Newcastle                  0.11     0.03 
+    ## Norwich                    0.05    -0.23 
     ## Queens Park Rangers       -0.14    -0.22 
-    ## Stoke City                -0.33     0.01 
+    ## Stoke                     -0.33     0.01 
     ## Sunderland                -0.11     0.14 
-    ## Swansea City              -0.13     0.04 
+    ## Swansea                   -0.13     0.04 
     ## Tottenham Hotspur          0.26     0.23 
     ## West Bromwich Albion      -0.11     0.02 
-    ## Wigan Athletic            -0.17    -0.16 
-    ## Wolverhampton Wanderers   -0.20    -0.43 
+    ## Wigan                     -0.17    -0.16 
+    ## Wolves                    -0.20    -0.43 
     ## -------
     ## Intercept                  0.12 
     ## Home field advantage       0.27 
@@ -796,14 +787,14 @@ predictions_scores_dc <- score_predictions(predictions = my_predictions_dc[,c('p
 sum(predictions_scores_default$log)
 ```
 
-    ## [1] 4.273418
+    ## [1] 3.511707
 
 ``` r
 # Total log score for Dixon-Coles model, 4.33, which is better than for default.
 sum(predictions_scores_dc$log)
 ```
 
-    ## [1] 4.334922
+    ## [1] 3.453221
 
 # Miscalaneous
 
@@ -917,7 +908,7 @@ and defense parameters.
 
 # References
 
--   Mark J. Dixon and Stuart G. Coles (1997) Modelling Association
-    Football Scores and Inefficiencies in the Football Betting Market.
--   Håvard Rue and Øyvind Salvesen (2001) Prediction and Retrospective
-    Analysis of Soccer Matches in a League.
+- Mark J. Dixon and Stuart G. Coles (1997) Modelling Association
+  Football Scores and Inefficiencies in the Football Betting Market.
+- Håvard Rue and Øyvind Salvesen (2001) Prediction and Retrospective
+  Analysis of Soccer Matches in a League.

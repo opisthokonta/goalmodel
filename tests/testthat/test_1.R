@@ -1,17 +1,17 @@
 
 
-require(engsoccerdata)
+#require(engsoccerdata)
 require(dplyr)
 require(Rcpp) # Should not be necessary to load Rcpp like this, but sometimes it fails if not.
 
 # Load data from English Premier League, 2011-12 season.
-engsoccerdata::england %>%
-  dplyr::filter(Season %in% c(2011),
-         tier==c(1)) %>%
-  dplyr::mutate(Date = as.Date(Date),
-         home = as.character(home),
-         visitor= as.character(visitor)) %>%
-  dplyr::arrange(Date) -> england_2011
+# engsoccerdata::england %>%
+#   dplyr::filter(Season %in% c(2011),
+#          tier==c(1)) %>%
+#   dplyr::mutate(Date = as.Date(Date),
+#          home = as.character(home),
+#          visitor= as.character(visitor)) %>%
+#   dplyr::arrange(Date) -> england_2011
 
 
 # Model fitting - Default model ----
@@ -305,7 +305,7 @@ test_that("Fitting CMP model", {
 # Making predictions ----
 context("Making predictions")
 
-to_predict1 <- c('Arsenal', 'Manchester United', 'Liverpool', 'Stoke City')
+to_predict1 <- c('Arsenal', 'Manchester United', 'Liverpool', 'Stoke')
 to_predict2 <- c('Fulham', 'Chelsea', 'Tottenham Hotspur', 'Manchester City')
 
 pred_expg_default <- predict_expg(gm_res, team1=to_predict1, team2=to_predict2, return_df = FALSE)
@@ -764,11 +764,5 @@ test_that("score_predictions", {
 
 
 })
-
-
-
-
-
-
 
 
